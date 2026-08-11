@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+*.tsbuildinfo
+
+# 不进入公共仓库的文件
+.workbuddy/
+article-img/
+公众号文章-图标小帮手.html
+公众号文章-图标小帮手.md

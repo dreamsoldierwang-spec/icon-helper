@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG 在 HTML 中的用法示例</title>
+  <style>
+    body { font-family: system-ui, "PingFang SC", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1F2937; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 17px; margin-top: 36px; border-left: 4px solid #3458C7; padding-left: 10px; }
+    .box { border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; margin-top: 12px; background: #fafafa; }
+    code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .inline-wrap svg { width: 48px; height: 48px; }
+    /* 内联 SVG 的好处：能用 CSS 改颜色、大小 */
+    .inline-wrap svg:hover { fill: #B54747; }
+    .row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+    .note { color: #596579; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>SVG 代码在 HTML 中的 3 种用法</h1>
+  <p class="note">下面这个就是你在弹窗里看到的「复制 SVG」那段代码（来自 tabler 的 home 图标，已带颜色 #1F2937）：</p>
+
+  <!-- ========== 用法 1：内联 SVG（直接贴进 HTML 源码） ========== -->
+  <h2>① 内联 SVG（最推荐：可直接用 CSS 控制颜色/大小）</h2>
+  <div class="box inline-wrap">
+    <!-- ↓↓↓ 把弹窗里的 <svg>…</svg> 整段粘到这里就行 ↓↓↓ -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24"><path fill="#1F2937" d="M4 21V9l8-6l8 6v12h-6v-7h-4v7z"/></svg>
+    <!-- ↑↑↑ 悬停会变红色，因为内联 SVG 能被 CSS 选中 ↑↑↑ -->
+  </div>
+  <p class="note">优点：矢量、不糊、能用 CSS <code>fill</code>/<code>width</code> 改样式、能被搜索引擎读到、可加交互。</p>
+
+  <!-- ========== 用法 2：当图片用（img + Data URI） ========== -->
+  <h2>② 当图片用：<code>&lt;img&gt;</code> + Data URI（复制「Data URI」按钮得到的内容）</h2>
+  <div class="box">
+    <div class="row">
+      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%231F2937'%20d='M4%2021V9l8-6l8%206v12h-6v-7h-4v7z'/%3E%3C/svg%3E" width="48" height="48" alt="home" />
+      <span class="note">用法：<code>&lt;img src="data:image/svg+xml,..."&gt;</code>，src 直接填「复制 Data URI」的内容</span>
+    </div>
+  </div>
+  <p class="note">优点：一行搞定，颜色尺寸已固化在代码里，适合不想写 CSS 的场景。缺点：不能直接用 CSS 改色。</p>
+
+  <!-- ========== 用法 3：当背景图（CSS background） ========== -->
+  <h2>③ 当背景图：CSS <code>background-image</code></h2>
+  <div class="box">
+    <div class="row">
+      <div style="width:48px;height:48px;background-image:url(&quot;data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='512'%20height='512'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%231F2937'%20d='M4%2021V9l8-6l8%206v12h-6v-7h-4v7z'/%3E%3C/svg%3E&quot;);background-size:contain;background-repeat:no-repeat;"></div>
+      <span class="note">用法：把 Data URI 填进 <code>background-image: url("…")</code></span>
+    </div>
+  </div>
+  <p class="note">优点：适合做图标按钮、列表项前的小标记、卡片角标等装饰性场景。</p>
+
+  <h2>小结</h2>
+  <ul>
+    <li><b>做网页、要改色/加交互</b> → 用 ① 内联 SVG（从弹窗「复制 SVG」）</li>
+    <li><b>只想快速显示、当图片用</b> → 用 ② img + Data URI（从弹窗「复制 Data URI」）</li>
+    <li><b>做背景装饰</b> → 用 ③ background-image</li>
+    <li><b>做 PPT / 设计稿</b> → 弹窗里「下载 PNG」或「下载 SVG」文件</li>
+  </ul>
+</body>
+</html>
